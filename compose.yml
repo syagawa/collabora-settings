@@ -1,0 +1,14 @@
+services:
+  collabora:
+    image: collabora/code:25.04.7.2.1
+    container_name: collabora
+    environment:
+      #- domai=localhost
+      #- domain=localhost|127\\.0\\.0\\.1
+      - domain=localhost|127\\.0\\.0\\.1|192\\.168\\.240\\.159
+      #- username=admin
+      #- password=secret
+      - extra_params=--o:ssl.enable=false
+    ports:
+      - "9980:9980"
+    restart: always
